@@ -23,7 +23,14 @@
     var url = CHECKOUT[a.getAttribute("data-checkout")];
     if(url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; return; }
     var fb = a.getAttribute("data-fallback");
-    if(fb){ a.href = fb; a.title = "Checkout opens soon. Try everything free in the tool meanwhile."; }
+    if(fb){
+      // No checkout URL yet: don't let a "Get Pro" button quietly open the free
+      // tool. Say what actually happens, so the click still feels honest.
+      a.href = fb;
+      a.title = "Checkout opens soon. Try everything free in the tool meanwhile.";
+      a.textContent = a.getAttribute("data-soon-label") || "Opens soon · try free";
+      a.setAttribute("data-checkout-pending", "");
+    }
     else { a.setAttribute("aria-disabled","true"); a.removeAttribute("href"); }
   });
 })();

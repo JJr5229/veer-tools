@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Veer Tools">
 <meta property="og:title" content="Veer Tools: logo, name or photo to print-ready STL files">
 <meta property="og:description" content="NFC cards, light boxes, cookie cutters and plaques for Bambu Studio and the AMS. Runs in your browser, nothing uploaded. Free to use; Pro is a one-time purchase.">
-<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image" content="https://veer-tools.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A name sign light box reading “The Harlows, Est. 2024”, lit from behind, in Light Box Studio's preview.">
@@ -162,6 +162,12 @@ section[id]{scroll-margin-top:72px}
 .studio-box > div{max-width:640px}
 .studio-box p{color:var(--tx-2);max-width:56ch;margin-top:10px}
 .studio-box h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.studio-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.phone-hint{display:none;margin-top:16px;font-size:.9rem;color:var(--tx-2)}
+.phone-hint a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.pending-note{margin-top:6px}
+.pending-note a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px), (pointer:coarse) and (max-width:1024px){ .phone-hint{display:block} }
 
 /* ── responsive ── */
 @media (max-width:980px){
@@ -241,6 +247,7 @@ section[id]{scroll-margin-top:72px}
         <a class="btn btn-primary" href="#tools">Choose a tool</a>
         <a class="btn btn-ghost" href="#pricing">See pricing</a>
       </div>
+      <p class="phone-hint">On your phone? The tools need a laptop or desktop. <a href="mailto:?subject=Veer%20Tools%20for%20my%20computer&amp;body=Open%20this%20on%20a%20laptop%3A%20https%3A%2F%2Fveer-tools.vercel.app%2F">Email yourself the link</a>.</p>
       <ul class="facts" aria-label="At a glance">
         <li><b>Runs in your browser</b></li>
         <li>Nothing uploaded</li>
@@ -467,6 +474,8 @@ Mason &amp; Ruby <span>…</span></pre>
       <a class="btn btn-sm" data-checkout="veer-pro" aria-disabled="true">Coming soon</a>
     </div>
     <p class="fine">Prices in USD. Pro and Commercial are per tool and unlock in the browser you enter the key in.</p>
+    <!-- CONFIRM: checkout links in assets/checkout.js and each app's PRO.buyPro / PRO.buyCommercial are still empty, so nobody can pay yet. Paste the Stripe Payment Link URLs (success URL: /license/?session_id={CHECKOUT_SESSION_ID}) to turn every "Pro opens soon" button back into "Get Pro". -->
+    <p class="fine pending-note">Checkout for Pro and Commercial opens soon. Want a heads-up the day it does? Message <a href="https://instagram.com/getveer">@getveer</a> on Instagram.</p>
   </div>
 </section>
 
@@ -533,6 +542,7 @@ Mason &amp; Ruby <span>…</span></pre>
         <p>A recent Chrome or Edge on a laptop or desktop works best. The 3D preview uses WebGL, which every current desktop browser supports.</p>
       </details>
       <details>
+        <!-- CONFIRM: the 14-day refund promise is existing copy (also on /license/ and in the receipt email). Keep only if Jessie stands behind it. -->
         <summary>Can I get a refund?</summary>
         <p>Contact us within 14 days if a tool doesn't work for you. You can reach us on Instagram at <a href="https://instagram.com/getveer">@getveer</a> or through <a href="https://veersolutions.com">veersolutions.com</a>.</p>
       </details>
@@ -547,9 +557,13 @@ Mason &amp; Ruby <span>…</span></pre>
       <div>
         <p class="eyebrow">From the studio</p>
         <h2 id="studio-title" style="margin-top:12px">Veer also builds websites and marketing for small businesses.</h2>
-        <p>The same people who make these tools design sites, run campaigns and make ads for shops and makers. If your print business needs a proper home online, talk to us.</p>
+        <p>The same people who make these tools design sites, run campaigns and make ads for shops and makers. If your print business needs a proper home online, start with a free checkup: your Google listing, your website and whether AI assistants can read you, scored with no sales call.</p>
       </div>
-      <a class="btn" href="https://veersolutions.com">Visit veersolutions.com</a>
+      <div class="studio-cta">
+        <!-- CONFIRM: veersolutions.com/checkup only exists on the V2 site; it 404s on the live domain until the V2 cutover on Sun 2026-11-23. Do not deploy this branch before then. -->
+        <a class="btn btn-primary" href="https://veersolutions.com/checkup">Get a free business checkup</a>
+        <a class="link arrow" href="https://veersolutions.com">See what the studio builds</a>
+      </div>
     </div>
   </div>
 </section>
