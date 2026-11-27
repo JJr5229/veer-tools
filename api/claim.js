@@ -7,7 +7,7 @@
 "use strict";
 const { claim } = require("./_stripe.js");
 
-const SITE = () => (process.env.SITE_URL || "https://veer-tools.vercel.app").replace(/\/$/, "");
+const SITE = () => (process.env.SITE_URL || "https://veersolutions.com/tools").replace(/\/$/, "");
 
 async function emailKey(r, sessionId) {
   const apiKey = process.env.RESEND_API_KEY, from = process.env.LICENSE_FROM_EMAIL;
