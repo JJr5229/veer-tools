@@ -21,7 +21,7 @@
   };
   document.querySelectorAll("a[data-checkout]").forEach(function(a){
     var url = CHECKOUT[a.getAttribute("data-checkout")];
-    if(url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; return; }
+    if(url){ a.href = url; return; }
     var fb = a.getAttribute("data-fallback");
     if(fb){ a.href = fb; a.title = "Checkout opens soon. Try everything free in the tool meanwhile."; }
     else { a.setAttribute("aria-disabled","true"); a.removeAttribute("href"); }
