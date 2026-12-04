@@ -129,3 +129,28 @@ a.card:hover{border-color:var(--orange);transform:translateY(-2px)}
 /* nav links are quiet by default; the header CTA must keep its button colours */
 .nav a.btn-primary{color:#1a0f02;background:var(--orange);padding:9px 14px}
 .nav a.btn-primary:hover{color:#1a0f02;background:var(--orange-hi)}
+
+/* ---------- header menu (assets/nav.js): every tool + the way back to veersolutions.com ---------- */
+.nav a.vsite{color:var(--tx);border:1px solid var(--line-2);margin-left:6px}
+.nav a.vsite:hover{border-color:var(--orange)}
+.menu-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;margin-left:6px;padding:8px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--line-2);color:var(--tx);font:600 .9rem/1 var(--body)}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{border-color:var(--orange)}
+.menu-btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.menu-btn i{position:relative;width:16px;height:10px;display:block;border-top:2px solid currentColor;border-bottom:2px solid currentColor;box-sizing:border-box;transition:transform .2s}
+.menu-btn[aria-expanded="true"] i{border-color:var(--orange)}
+.site-menu{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:19;background:#0f1114f7;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  max-height:calc(100dvh - 64px);overflow:auto;box-shadow:0 24px 60px #0009}
+.site-menu .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px;padding-top:26px;padding-bottom:26px}
+.site-menu h4{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+.site-menu ul{list-style:none;margin:0;padding:0}
+.site-menu li a{display:block;text-decoration:none;color:var(--tx);font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1.15rem;padding:9px 0;border-bottom:1px solid var(--line)}
+.site-menu li a:hover,.site-menu li a[aria-current="page"]{color:var(--orange)}
+.site-menu .mback{grid-column:1/-1;justify-self:start;margin-top:12px;color:var(--tx-2);text-decoration:none;font-size:.92rem}
+.site-menu .mback:hover{color:var(--tx)}
+@media (max-width:820px){
+  .nav a.vsite{display:none}
+  .site-menu .wrap{grid-template-columns:1fr;gap:22px}
+  .nav .btn{padding:9px 12px}
+}
+@media (max-width:420px){ .brand{font-size:.98rem} .nav .btn-primary{display:none} }
